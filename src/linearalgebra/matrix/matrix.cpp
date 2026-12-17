@@ -1,12 +1,6 @@
-#ifndef MFS_LINEARALGEBRA_MATRIX_MATRIX_TPP
-#define MFS_LINEARALGEBRA_MATRIX_MATRIX_TPP
+#include "matrix.hpp"
 
-// Definitions for matrix.hpp. Do not include this file directly: matrix.hpp
-// includes it after the declarations.
-
-#include <algorithm>
 #include <cassert>
-#include <functional>
 #include <stdexcept>
 
 namespace mfs::linearalgebra::matrix {
@@ -58,16 +52,14 @@ const T& Matrix<T>::operator()(std::size_t i, std::size_t j) const {
 template <typename T>
 Matrix<T>& Matrix<T>::operator+=(const Matrix& other) {
     require_same_shape(other);
-    std::transform(data_.begin(), data_.end(), other.data_.begin(),
-                   data_.begin(), std::plus<>{});
+    for (std::size_t k = 0; k < data_.size(); ++k) data_[k] += other.data_[k];
     return *this;
 }
 
 template <typename T>
 Matrix<T>& Matrix<T>::operator-=(const Matrix& other) {
     require_same_shape(other);
-    std::transform(data_.begin(), data_.end(), other.data_.begin(),
-                   data_.begin(), std::minus<>{});
+    for (std::size_t k = 0; k < data_.size(); ++k) data_[k] -= other.data_[k];
     return *this;
 }
 
@@ -147,6 +139,21 @@ Matrix<T> operator*(const Matrix<T>& a, const Matrix<T>& b) {
     return product;
 }
 
-}  // namespace mfs::linearalgebra::matrix
+// Explicit instantiations: add a scalar type here to support it.
+#define MFS_INSTANTIATE_MATRIX(T)                                  \
+    template class Matrix<T>;                                      \
+    template Matrix<T> operator+(Matrix<T>, const Matrix<T>&);     \
+    template Matrix<T> operator-(Matrix<T>, const Matrix<T>&);     \
+    template Matrix<T> operator*(Matrix<T>, const T&);             \
+    template Matrix<T> operator*(const T&, Matrix<T>);             \
+    template Matrix<T> operator*(const Matrix<T>&, const Matrix<T>&);
 
-#endif  // MFS_LINEARALGEBRA_MATRIX_MATRIX_TPP
+MFS_INSTANTIATE_MATRIX(int)
+MFS_INSTANTIATE_MATRIX(long long)
+MFS_INSTANTIATE_MATRIX(float)
+MFS_INSTANTIATE_MATRIX(double)
+MFS_INSTANTIATE_MATRIX(long double)
+
+#undef MFS_INSTANTIATE_MATRIX
+
+}  // namespace mfs::linearalgebra::matrix

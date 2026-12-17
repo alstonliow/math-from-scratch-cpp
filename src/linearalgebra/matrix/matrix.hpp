@@ -10,8 +10,10 @@ namespace mfs::linearalgebra::matrix {
 /**
  * @brief A dense m-by-n matrix over the scalar type @p T, stored row-major.
  *
- * Declarations only; the definitions are in matrix.tpp, included at the end
- * of this header, so any suitable @p T works.
+ * The definitions are in matrix.cpp, which explicitly instantiates the class
+ * for the built-in arithmetic types (`int`, `long long`, `float`, `double`,
+ * `long double`). To use another scalar type, add it to the list at the
+ * bottom of matrix.cpp.
  *
  * @tparam T Scalar type. Needs `+`, `-`, `*`, `==`, and `T{0}` / `T{1}` as
  *           the additive and multiplicative identities.
@@ -132,7 +134,5 @@ template <typename T>
 Matrix<T> operator*(const Matrix<T>& a, const Matrix<T>& b);
 
 }  // namespace mfs::linearalgebra::matrix
-
-#include "linearalgebra/matrix/matrix.tpp"
 
 #endif  // MFS_LINEARALGEBRA_MATRIX_MATRIX_HPP
